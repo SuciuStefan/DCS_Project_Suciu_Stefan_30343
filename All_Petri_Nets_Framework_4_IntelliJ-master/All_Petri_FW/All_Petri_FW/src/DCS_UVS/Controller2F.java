@@ -17,7 +17,7 @@ public class Controller2F {
 		PetriNet pn = new PetriNet();
 		pn.PetriNetName = "Controller";
 		pn.SetName("Controller");
-		pn.NetworkPort = 1081;
+		pn.NetworkPort = 1085;
 		
 		DataString ini = new DataString();
 		//ini.Printable = false;
@@ -63,25 +63,25 @@ public class Controller2F {
 		DataString p5 = new DataString();
 		p5.SetName("r1y2");
 		pn.PlaceList.add(p5);
-		
+
 		DataTransfer p6 = new DataTransfer();
 		p6.SetName("OP1");
-		p6.Value = new TransferOperation("localhost", "1080" , "P_TL1");
+		p6.Value = new TransferOperation("localhost", "1081" , "P_TL");
 		pn.PlaceList.add(p6);
-		
+
 		DataTransfer p7 = new DataTransfer();
 		p7.SetName("OP2");
-		p7.Value = new TransferOperation("localhost", "1080" , "P_TL2");
+		p7.Value = new TransferOperation("localhost", "1082" , "P_TL");
 		pn.PlaceList.add(p7);
-		
+
 		DataTransfer p8 = new DataTransfer();
 		p8.SetName("OP3");
-		p8.Value = new TransferOperation("localhost", "1080" , "P_TL3");
+		p8.Value = new TransferOperation("localhost", "1083" , "P_TL");
 		pn.PlaceList.add(p8);
-		
+
 		DataTransfer p9 = new DataTransfer();
 		p9.SetName("OP4");
-		p9.Value = new TransferOperation("localhost", "1080" , "P_TL4");
+		p9.Value = new TransferOperation("localhost", "1084" , "P_TL");
 		pn.PlaceList.add(p9);
 		
 		

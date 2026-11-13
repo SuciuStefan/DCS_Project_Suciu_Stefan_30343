@@ -42,6 +42,19 @@ public class FuzzyVector implements Serializable {
 		BigDecimal bd = new BigDecimal(f).setScale(2, RoundingMode.HALF_UP);
 		return bd.floatValue();
 	}
+	@Override
+	public boolean equals(Object o) {
+
+		if (!(o instanceof FuzzyVector))
+			return false;
+
+		FuzzyVector Temp = ((FuzzyVector) o);
+
+		if (!Temp.toString().equals( this.toString()))
+			return false;
+
+		return true;
+	}
 
 	public void GenerateFuzzyToken(Float v) {
 		Values = new ArrayList<FuzzyVectorValue>();
