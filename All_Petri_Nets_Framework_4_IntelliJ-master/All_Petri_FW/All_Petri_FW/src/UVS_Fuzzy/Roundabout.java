@@ -42,8 +42,7 @@ public class Roundabout {
                 new FV(FZ.NL, FZ.NL, FZ.NM, FZ.ZR, FZ.PM),
                 new FV(FZ.NL, FZ.NM, FZ.ZR, FZ.PM, FZ.PL),
                 new FV(FZ.NM, FZ.ZR, FZ.PM, FZ.PL, FZ.PL),
-                new FV(FZ.ZR, FZ.PM, FZ.PL, FZ.PL, FZ.PL)
-        );
+                new FV(FZ.ZR, FZ.PM, FZ.PL, FZ.PL, FZ.PL));
 
         DataFuzzy pi1 = new DataFuzzy(); pi1.SetName("P_i1"); pn.PlaceList.add(pi1); // Primeste din Exit Lane 2
         DataFuzzy pi2 = new DataFuzzy(); pi2.SetName("P_i2"); pn.PlaceList.add(pi2);
@@ -93,7 +92,7 @@ public class Roundabout {
         t4.InputPlaceName.add("L2");
         Condition c4a = new Condition(t4, "L1", TransitionCondition.NotNull);
         Condition c4b = new Condition(t4, "L2", TransitionCondition.NotNull);
-        c4a.SetNextCondition(LogicConnector.OR, c4b);
+        c4a.SetNextCondition(LogicConnector.AND, c4b);
         GuardMapping grd4 = new GuardMapping();
         grd4.condition = c4a;
 
@@ -110,7 +109,7 @@ public class Roundabout {
         tsum.InputPlaceName.add("L3");
         Condition csa = new Condition(tsum, "L1L2", TransitionCondition.NotNull);
         Condition csb = new Condition(tsum, "L3", TransitionCondition.NotNull);
-        csa.SetNextCondition(LogicConnector.OR, csb);
+        csa.SetNextCondition(LogicConnector.AND, csb);
         GuardMapping grdsum = new GuardMapping();
         grdsum.condition = csa;
         ArrayList<PlaceNameWithWeight> ins = new ArrayList<>();

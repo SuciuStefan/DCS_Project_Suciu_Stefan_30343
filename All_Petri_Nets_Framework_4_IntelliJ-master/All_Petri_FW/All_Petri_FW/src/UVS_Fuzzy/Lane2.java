@@ -74,7 +74,7 @@ public class Lane2 {
         t_in.InputPlaceName.add("P_R"); t_in.InputPlaceName.add("P_st");
         Condition c1 = new Condition(t_in, "P_R", TransitionCondition.NotNull);
         Condition c2 = new Condition(t_in, "P_st", TransitionCondition.NotNull);
-        c1.SetNextCondition(LogicConnector.OR, c2);
+        c1.SetNextCondition(LogicConnector.AND, c2);
         GuardMapping grdtin = new GuardMapping(); grdtin.condition = c1;
         ArrayList<PlaceNameWithWeight> inTin = new ArrayList<>();
         inTin.add(new PlaceNameWithWeight("P_R", 1F));
