@@ -40,10 +40,10 @@ public class Supervisor {
 
         // Locații de Intrare (Starea aglomerării benzilor f1..f4)
         // Starea inițială default: fără aglomerare (0.0F)
-        DataFuzzy f1 = new DataFuzzy(); f1.SetName("f1"); f1.SetValue(new Fuzzy(0.0F)); pn.PlaceList.add(f1);
-        DataFuzzy f2 = new DataFuzzy(); f2.SetName("f2"); f2.SetValue(new Fuzzy(0.0F)); pn.PlaceList.add(f2);
-        DataFuzzy f3 = new DataFuzzy(); f3.SetName("f3"); f3.SetValue(new Fuzzy(0.0F)); pn.PlaceList.add(f3);
-        DataFuzzy f4 = new DataFuzzy(); f4.SetName("f4"); f4.SetValue(new Fuzzy(0.0F)); pn.PlaceList.add(f4);
+        DataFuzzy f1 = new DataFuzzy(); f1.SetName("f1");  pn.PlaceList.add(f1);
+        DataFuzzy f2 = new DataFuzzy(); f2.SetName("f2");  pn.PlaceList.add(f2);
+        DataFuzzy f3 = new DataFuzzy(); f3.SetName("f3"); pn.PlaceList.add(f3);
+        DataFuzzy f4 = new DataFuzzy(); f4.SetName("f4");  pn.PlaceList.add(f4);
 
         // Locații Intermediare de Calcul (d1..d4)
         DataInteger d1 = new DataInteger(); d1.SetName("d1"); pn.PlaceList.add(d1);
@@ -161,9 +161,11 @@ public class Supervisor {
         Condition c3 = new Condition(t, "f3", f3Jam ? TransitionCondition.Equal : TransitionCondition.NotEqual, "PL");
         Condition c4 = new Condition(t, "f4", f4Jam ? TransitionCondition.Equal : TransitionCondition.NotEqual, "PL");
 
-        c1.SetNextCondition(LogicConnector.AND, c2);
-        c2.SetNextCondition(LogicConnector.AND, c3);
+
+
         c3.SetNextCondition(LogicConnector.AND, c4);
+        c2.SetNextCondition(LogicConnector.AND, c3);
+        c1.SetNextCondition(LogicConnector.AND, c2);
 
         GuardMapping grd = new GuardMapping();
         grd.condition = c1;
@@ -175,10 +177,7 @@ public class Supervisor {
         grd.Activations.add(new Activation(t, d4Val, TransitionOperation.Copy, "d4"));
 
         // Păstrarea stărilor f1..f4 active în rețea
-        grd.Activations.add(new Activation(t, "f1", TransitionOperation.Move, "f1"));
-        grd.Activations.add(new Activation(t, "f2", TransitionOperation.Move, "f2"));
-        grd.Activations.add(new Activation(t, "f3", TransitionOperation.Move, "f3"));
-        grd.Activations.add(new Activation(t, "f4", TransitionOperation.Move, "f4"));
+   
 
         t.GuardMappingList.add(grd);
     }
